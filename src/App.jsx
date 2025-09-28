@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+import { AppProvider } from './context/AppContext';
+import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
+import FeaturedVehicles from "./components/FeaturedVehicles";
+import Categories from "./components/Categories";
+import WhyChooseUs from "./components/WhyChooseUs";
+import Footer from "./components/Footer";
+import VehicleDetails from "./components/VehicleDetails";
+import SearchResults from "./components/SearchResults";
+import UpcomingVehicles from "./pages/UpcomingVehicles";
+import CompareVehicles from "./pages/CompareVehicles";
+import UsedBikes from "./components/UsedBikes";
+import ShowroomsDirectory from "./components/ShowroomsDirectory";
+import UserAuth from "./components/UserAuth";
+import PriceAlerts from "./components/PriceAlerts";
+import Recommendations from "./pages/Recommendations";
+import DealerDashboard from "./components/DealerDashboard";
+
+function App() {
+  const [currentView, setCurrentView] = useState('home');
+  const [selectedVehicleId, setSelectedVehicleId] = useState(null);
+
+  const handleViewDetails = (vehicleId) => {
+    setSelectedVehicleId(vehicleId);
+    setCurrentView('details');
+  };
+
+  const handleNavigate = (page) => {
+    setCurrentView(page);
+  };
+
+  const handleSearch = () => {
+    setCurrentView('search');
+  };
+
+  const renderContent = () => {
+    switch (currentView) {
+      case 'details':
+        return (
+          <VehicleDetails 
+            vehicleId={selectedVehicleId}
+            onBack={() => setCurrentView('home')}
+          />
+        );
+      case 'search':
+        return (
+          <div className="min-h-screen bg-background">
+            <Navbar onNavigate={handleNavigate} onSearch={handleSearch} />
+            <div className="pt-16">
+              <SearchResults />
+            </div>
+          </div>
+        );
+      case 'upcoming':
+        return (
+          <UpcomingVehicles onBack={() => setCurrentView('home')} />
+        );
+      case 'compare':
+        return (
+          <CompareVehicles onBack={() => setCurrentView('home')} />
+        );
+      case 'used-bikes':
+        return (
+          <UsedBikes onBack={() => setCurrentView('home')} />
+        );
+      case 'showrooms':
+        return (
+          <ShowroomsDirectory onBack={() => setCurrentView('home')} />
+        );
+      case 'login':
+        return (
+          <UserAuth onBack={() => setCurrentView('home')} />
+        );
+      case 'price-alerts':
+        return (
+          <PriceAlerts onBack={() => setCurrentView('home')} />
+        );
+      case 'recommendations':
+        return (
+          <Recommendations onBack={() => setCurrentView('home')} />
+        );
+      case 'dealer-dashboard':
+        return (
+          <DealerDashboard onBack={() => setCurrentView('home')} />
+        );
+      case 'sell':
+        return (
+          <div className="min-h-screen bg-background">
+            <Navbar onNavigate={handleNavigate} onSearch={handleSearch} />
+            <div className="pt-16 container mx-auto px-4 py-8">
+              <div className="text-center">
+                <h1 className="text-3xl font-bold mb-4">Sell Your Bike</h1>
+                <p className="text-muted-foreground mb-8">Get the best price for your vehicle</p>
+                <div className="max-w-md mx-auto space-y-4">
+                  <input
+                    type="text"
+                    placeholder="Vehicle Brand"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Vehicle Model"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <input
+                    type="number"
+                    placeholder="Year of Purchase"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <Button className="w-full">Get Quote</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 'book-test-ride':
+        return (
+          <div className="min-h-screen bg-background">
+            <Navbar onNavigate={handleNavigate} onSearch={handleSearch} />
+            <div className="pt-16 container mx-auto px-4 py-8">
+              <div className="text-center">
+                <h1 className="text-3xl font-bold mb-4">Book Test Ride</h1>
+                <p className="text-muted-foreground mb-8">Experience your dream vehicle</p>
+                <div className="max-w-md mx-auto space-y-4">
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Preferred Vehicle"
+                    className="w-full px-4 py-2 border border-border rounded-lg"
+                  />
+                  <Button className="w-full">Book Test Ride</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <div className="min-h-screen bg-background">
+            <Navbar onNavigate={handleNavigate} onSearch={handleSearch} />
+            <HeroSection onSearch={handleSearch} />
+            <Categories />
+            <FeaturedVehicles onViewDetails={handleViewDetails} />
+            <WhyChooseUs />
+            <Footer />
+          </div>
+        );
+    }
+  };
+
+  return (
+    <AppProvider>
+      {renderContent()}
+    </AppProvider>
+  );
+}
+
+export default App;
